@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burtrim Philander - Premium CV</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0e0e0e;
+      color: #e0e0e0;
+      line-height: 1.6;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .cv-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #1a1a1a;
+      position: relative;
+    }
+
+    /* Corner decorations */
+    .cv-wrapper::before,
+    .cv-wrapper::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-color: #c9a84c;
+      border-style: solid;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .cv-wrapper::before {
+      top: 0;
+      left: 0;
+      border-width: 3px 0 0 3px;
+    }
+
+    .cv-wrapper::after {
+      top: 0;
+      right: 0;
+      border-width: 3px 3px 0 0;
+    }
+
+    .corner-bl,
+    .corner-br {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-color: #c9a84c;
+      border-style: solid;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .corner-bl {
+      bottom: 0;
+      left: 0;
+      border-width: 0 0 3px 3px;
+    }
+
+    .corner-br {
+      bottom: 0;
+      right: 0;
+      border-width: 0 3px 3px 0;
+    }
+
+    .outer-border {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Top gold line */
+    .gold-line {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 50px 50px 40px;
+    }
+
+    .profile-frame {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .profile-img-wrap {
+      width: 200px;
+      height: 200px;
+      position: relative;
+    }
+
+    .profile-img-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .profile-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 3px solid #c9a84c;
+      box-shadow: 0 0 30px rgba(201, 168, 76, 0.25);
+    }
+
+    .frame-corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: #c9a84c;
+      border-style: solid;
+    }
+
+    .frame-corner.tl {
+      top: -10px;
+      left: -10px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .frame-corner.tr {
+      top: -10px;
+      right: -10px;
+      border-width: 2px 2px 0 0;
+    }
+
+    .frame-corner.bl {
+      bottom: -10px;
+      left: -10px;
+      border-width: 0 0 2px 2px;
+    }
+
+    .frame-corner.br {
+      bottom: -10px;
+      right: -10px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .header-info {
+      flex: 1;
+    }
+
+    .header-info h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #c9a84c;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+
+    .name-underline {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, #c9a84c, transparent);
+      margin-top: 12px;
+    }
+
+    .job-title {
+      margin-top: 14px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #e0d5b8;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 22px;
+      font-size: 13px;
+      color: #cccccc;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-icon {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: #c9a84c;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-link {
+      color: #c9a84c;
+      text-decoration: none;
+    }
+
+    .contact-link:hover {
+      color: #e0d5b8;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.4), transparent);
+    }
+
+    /* Sections */
+    .section {
+      padding: 0 50px;
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-icon {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: #c9a84c;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #c9a84c;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .section-header .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201, 168, 76, 0.4), transparent);
+    }
+
+    /* Summary */
+    .summary-text {
+      padding-left: 20px;
+      border-left: 2px solid rgba(201, 168, 76, 0.3);
+      position: relative;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #e0e0e0;
+    }
+
+    .summary-text::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c9a84c;
+    }
+
+    /* Project cards */
+    .project-card {
+      position: relative;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      background: rgba(30, 30, 30, 0.6);
+      border-radius: 8px;
+      padding: 24px 24px 24px 28px;
+      margin-bottom: 20px;
+      page-break-inside: avoid;
+    }
+
+    .project-card .accent-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: 8px 0 0 8px;
+      background: linear-gradient(180deg, #c9a84c, rgba(201, 168, 76, 0.2));
+    }
+
+    .project-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #c9a84c;
+    }
+
+    .project-card h3 span {
+      color: #e0d5b8;
+      font-weight: 400;
+    }
+
+    .project-meta {
+      margin-top: 4px;
+      font-size: 13px;
+      font-style: italic;
+      color: #999999;
+    }
+
+    .project-card ul {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .project-card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: #e0e0e0;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c9a84c;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(180deg, #c9a84c, rgba(201, 168, 76, 0.3), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+      page-break-inside: avoid;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -24px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #c9a84c;
+      background: #1a1a1a;
+    }
+
+    .timeline-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #c9a84c;
+    }
+
+    .timeline-item .meta {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #999999;
+    }
+
+    .timeline-item .meta strong {
+      color: #e0d5b8;
+      font-weight: 500;
+    }
+
+    .timeline-item ul {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .timeline-item li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: #e0e0e0;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .bullet-sm {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.6);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Education card */
+    .edu-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      background: rgba(30, 30, 30, 0.6);
+      border-radius: 8px;
+      padding: 18px 24px;
+    }
+
+    .edu-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      background: rgba(30, 30, 30, 0.4);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #e0e0e0;
+    }
+
+    .diamond {
+      width: 8px;
+      height: 8px;
+      background: #c9a84c;
+      transform: rotate(45deg);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Language badges */
+    .lang-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .lang-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      background: rgba(30, 30, 30, 0.6);
+      border-radius: 8px;
+      padding: 14px 24px;
+    }
+
+    .lang-badge .name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: #c9a84c;
+    }
+
+    .lang-badge .dash {
+      color: #999;
+    }
+
+    .lang-badge .level {
+      color: #e0e0e0;
+    }
+
+    /* Cert items */
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      background: rgba(30, 30, 30, 0.6);
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin-bottom: 10px;
+    }
+
+    .cert-icon-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cert-item p {
+      font-size: 14px;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    .references-text {
+      font-size: 14px;
+      font-style: italic;
+      color: #999;
+      padding-left: 8px;
+    }
+
+    /* Footer */
+    .cv-footer {
+      padding: 24px 50px 32px;
+    }
+
+    .footer-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.3), transparent);
+    }
+
+    .footer-text {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      color: #555;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Print button - hidden in print */
+    .print-btn-wrap {
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #c9a84c, #a8893a);
+      color: #1a1a1a;
+      border: none;
+      padding: 14px 36px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+
+    .print-btn:hover {
+      background: linear-gradient(135deg, #d4b85c, #c9a84c);
+      box-shadow: 0 4px 20px rgba(201, 168, 76, 0.4);
+    }
+
+    .print-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: #1a1a1a;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: #1a1a1a;
+      }
+
+      .print-btn-wrap {
+        display: none !important;
+      }
+
+      .cv-wrapper {
+        margin: 0;
+        max-width: 100%;
+        box-shadow: none;
+      }
+
+      .project-card,
+      .timeline-item {
+        page-break-inside: avoid;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 24px;
+      }
+
+      .profile-img-wrap {
+        width: 160px;
+        height: 160px;
+      }
+
+      .name-underline {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .contact-row {
+        justify-content: center;
+      }
+
+      .section {
+        padding: 0 24px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-info h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="print-btn-wrap">
+    <button class="print-btn" onclick="window.print()">
+      <svg viewBox="0 0 24 24">
+        <path d="M6 9V2h12v7" />
+        <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+        <rect x="6" y="14" width="12" height="8" />
+      </svg>
+      Save as PDF
+    </button>
+  </div>
+
+  <div class="cv-wrapper">
+    <div class="outer-border"></div>
+    <div class="corner-bl"></div>
+    <div class="corner-br"></div>
+
+    <!-- Top gold line -->
+    <div class="gold-line"></div>
+
+    <!-- Header -->
+    <div class="header">
+      <div class="profile-frame">
+        <div class="profile-img-wrap">
+          <div class="profile-ring"></div>
+          <img
+            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Burtrim%20Philander%20Profile%20Pic.png-HhEyYRzXVzZUB8ogD3qkzD7XQ2FvBg.jpeg"
+            alt="Burtrim Philander">
+        </div>
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+      </div>
+
+      <div class="header-info">
+        <h1>Burtrim Philander</h1>
+        <div class="name-underline"></div>
+        <p class="job-title">Full-Stack PHP &amp; AI Systems Developer</p>
+        <div class="contact-row">
+          <span class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Wellington, Western Cape 7655
+          </span>
+          <span class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            shenida.philander@gmail.com
+          </span>
+          <span class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24">
+              <path
+                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+            +27 733 746 161
+          </span>
+          <a href="https://www.n3xgen.online/portfolio/" target="_blank" rel="noopener"
+            class="contact-item contact-link">
+            <svg class="contact-icon" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+              <polyline points="15,3 21,3 21,9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            Portfolio
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- Professional Summary -->
+    <div style="padding-top: 36px;"></div>
+    <div class="section">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <h2>Professional Summary</h2>
+        <div class="line"></div>
+      </div>
+      <div class="summary-text">
+        Full-stack PHP and AI systems developer with a proven record of designing and delivering mission-critical
+        applications, educational platforms, and AI-driven solutions. Expertise includes custom backend architectures,
+        role-based systems, multilingual and RTL-compatible platforms, analytics dashboards, TTS and AI pipelines, and
+        automated content generation workflows. Skilled in system design, performance optimization, and secure,
+        auditable applications.
+      </div>
+    </div>
+
+    <!-- Freelance Projects -->
+    <div class="section">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 24 24">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+          <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+        </svg>
+        <h2>Freelance Projects &amp; Key Achievements</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="project-card">
+        <div class="accent-bar"></div>
+        <h3>K53 Test Preparation System <span>&mdash; Custom PHP Web Application</span></h3>
+        <p class="project-meta">Private Client Project | Subdomain Deployment | Multilingual</p>
+        <ul>
+          <li><span class="bullet"></span>Developed fully custom PHP application for learner's license test preparation
+            with 1,600+ structured questions.</li>
+          <li><span class="bullet"></span>Built dynamic test engine with randomized question sets and section-based
+            logic.</li>
+          <li><span class="bullet"></span>Implemented role-based access: admins and students.</li>
+          <li><span class="bullet"></span>Developed analytics dashboard using Chart.js, custom JS, and MySQL queries
+            feeding frontend visualizations.</li>
+          <li><span class="bullet"></span>Deployed multilingual system supporting dynamic translations.</li>
+          <li><span class="bullet"></span>Outcome: Enabled multiple verified learner pass results at official testing
+            centers.</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="accent-bar"></div>
+        <h3>School Incident Reporting System <span>&mdash; Custom PHP Web Application</span></h3>
+        <p class="project-meta">Private School Deployment | Multilingual &amp; RTL Support | Full Audit Trail</p>
+        <ul>
+          <li><span class="bullet"></span>Incident management platform supporting bullying, medical emergencies,
+            vandalism, gang activities, and more.</li>
+          <li><span class="bullet"></span>Multi-role system: students, teachers, admins; immutable student reports
+            ensure tamper-proof records.</li>
+          <li><span class="bullet"></span>Follow-up module tracks actions taken per incident; full audit trail logs
+            edits, notifications, and responsible users.</li>
+          <li><span class="bullet"></span>Generates PDF reports and emails to parents, formatted to meet local authority
+            compliance.</li>
+          <li><span class="bullet"></span>Includes AI-driven analytics predicting hotspots and most frequent incident
+            types.</li>
+          <li><span class="bullet"></span>Outcome: Comprehensive school safety and compliance platform.</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="accent-bar"></div>
+        <h3>WordPress AI Chatbot Plugin <span>&mdash; Local AI Assistant</span></h3>
+        <p class="project-meta">Client Project | WooCommerce Integration | XTTS &amp; Mistral-7B</p>
+        <ul>
+          <li><span class="bullet"></span>AI chatbot runs locally via Ollama desktop app + custom Python servers;
+            voice/text interaction supported.</li>
+          <li><span class="bullet"></span>WooCommerce product indexing via REST API; memory-efficient search engine
+            returns top 10 matches for AI query responses.</li>
+          <li><span class="bullet"></span>TTS integration using XTTS V2; pre-cloned voices and configurable greetings.
+          </li>
+          <li><span class="bullet"></span>Cloudflare tunneling ensures secure communication with local PC servers.</li>
+          <li><span class="bullet"></span>Optimized for mid-range machines to run both TTS and Mistral-7B concurrently
+            without performance issues.</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="accent-bar"></div>
+        <h3>Manwha Recapper &amp; Story Narration Pipeline <span>&mdash; Personal Project</span></h3>
+        <p class="project-meta">Streamlit Interface | AI Vision &amp; NLP | Automated Story Generation</p>
+        <ul>
+          <li><span class="bullet"></span>Scrapes comic/manga images, segments panels, and extracts text using Manga
+            OCR.</li>
+          <li><span class="bullet"></span>Local vision model interprets scene context; generates structured database of
+            characters, visuals, and story progression.</li>
+          <li><span class="bullet"></span>LLM synthesizes story in memory-efficient chunks; TTS narrates dialogues and
+            stitched final story output.</li>
+          <li><span class="bullet"></span>Outcome: Fully automated content analysis, story generation, and narration
+            pipeline.</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="accent-bar"></div>
+        <h3>CRM for Driving Schools <span>&mdash; In Progress</span></h3>
+        <ul>
+          <li><span class="bullet"></span>Custom CRM designed for driving schools with modular architecture; development
+            paused due to focus on fully completed projects.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Work Experience -->
+    <div class="section">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 24 24">
+          <path d="M6 22V4a2 2 0 012-2h8a2 2 0 012 2v18z" />
+          <path d="M6 12H4a2 2 0 00-2 2v6a2 2 0 002 2h2" />
+          <path d="M18 9h2a2 2 0 012 2v9a2 2 0 01-2 2h-2" />
+        </svg>
+        <h2>Work Experience</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3>Project Manager / CRM Development Consultant &amp; Technical Writer</h3>
+          <p class="meta"><strong>369 Codes</strong> &ndash; Mississauga, ON | Nov 2023 &ndash; Apr 2025</p>
+          <ul>
+            <li><span class="bullet-sm"></span>Provided strategic guidance for application development; authored
+              instruction manuals for ERP and CRM systems.</li>
+            <li><span class="bullet-sm"></span>Managed project planning, structured roadmaps, and developer guidance.
+            </li>
+            <li><span class="bullet-sm"></span>Web development: WordPress, HTML, CSS, PHP; customizations, eCommerce,
+              and Perfex CRM modules.</li>
+            <li><span class="bullet-sm"></span>Freelance development alongside full-time role, including website design,
+              maintenance, and SEO.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3>Head of Design</h3>
+          <p class="meta"><strong>1Media Digital</strong> &ndash; Paarl, Western Cape | Aug 2019 &ndash; Dec 2022</p>
+          <ul>
+            <li><span class="bullet-sm"></span>Graphic design, UI/UX, video infographics, SEO support, content analysis,
+              and restructuring.</li>
+            <li><span class="bullet-sm"></span>Managed department, equipment, staff hiring, scheduling, and intern
+              training.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3>Junior Web Developer / Digital Marketer</h3>
+          <p class="meta"><strong>Intratec Data Recovery</strong> &ndash; Montague Gardens, Western Cape | Feb 2019
+            &ndash; Aug 2019</p>
+          <ul>
+            <li><span class="bullet-sm"></span>Backend and frontend web development (HTML, CSS), graphic design, SEO,
+              content optimization, and digital marketing campaigns.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3>Trainee Manager</h3>
+          <p class="meta"><strong>Shoprite Checkers Meat Markets</strong> &ndash; Paarl, Western Cape | Nov 2017 &ndash;
+            Feb 2019</p>
+          <ul>
+            <li><span class="bullet-sm"></span>Administration, marketing, recruitment, scheduling, production, and
+              operational management.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3>Recruiter / Shift Scheduler / Area Supervisor</h3>
+          <p class="meta"><strong>COMCO Concord Employment Contractors / Labor Attorneys</strong> &ndash;
+            Blaauwbergstrand, Western Cape | Aug 2015 &ndash; Nov 2017</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3>Production Supervisor</h3>
+          <p class="meta"><strong>Winelands Pork Abattoir</strong> &ndash; Stikland, Western Cape | Feb 2014 &ndash; Aug
+            2015</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3>Refuel Conciliation Clerk / Admin Assistant</h3>
+          <p class="meta"><strong>Barloworld Logistics</strong> &ndash; Paarl, Western Cape | Feb 2012 &ndash; Jan 2014
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 24 24">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+          <path d="M6 12v5c3 3 9 3 12 0v-5" />
+        </svg>
+        <h2>Education</h2>
+        <div class="line"></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon-wrap">
+          <svg
+            style="width:20px;height:20px;fill:none;stroke:#c9a84c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"
+            viewBox="0 0 24 24">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+        <p>High School (Matric) &mdash; Charleston Hill Secondary</p>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 24 24">
+          <polygon points="13,2 3,14 12,14 11,22 21,10 12,10" />
+        </svg>
+        <h2>Skills</h2>
+        <div class="line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-item"><span class="diamond"></span>Full-Stack Web Development: PHP, HTML, CSS, JavaScript
+        </div>
+        <div class="skill-item"><span class="diamond"></span>AI &amp; Automation: Local LLMs, Vision Models, OCR, TTS
+          pipelines</div>
+        <div class="skill-item"><span class="diamond"></span>Analytics &amp; Dashboards: Chart.js, MySQL-driven
+          dashboards</div>
+        <div class="skill-item"><span class="diamond"></span>Multilingual &amp; RTL System Design</div>
+        <div class="skill-item"><span class="diamond"></span>Graphic Design &amp; Video Editing: Adobe After Effects,
+          Photoshop</div>
+        <div class="skill-item"><span class="diamond"></span>Digital Marketing &amp; SEO Optimization</div>
+        <div class="skill-item"><span class="diamond"></span>PC Hardware &amp; System Optimization</div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div class="section">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 24 24">
+          <path d="M5 8l6 6" />
+          <path d="M4 14l6-6 2-3" />
+          <path d="M2 5h12" />
+          <path d="M7 2h1" />
+          <path d="M22 22l-5-10-5 10" />
+          <path d="M14 18h6" />
+        </svg>
+        <h2>Languages</h2>
+        <div class="line"></div>
+      </div>
+      <div class="lang-row">
+        <div class="lang-badge">
+          <span class="name">Afrikaans</span>
+          <span class="dash">&mdash;</span>
+          <span class="level">Fluent</span>
+        </div>
+        <div class="lang-badge">
+          <span class="name">English</span>
+          <span class="dash">&mdash;</span>
+          <span class="level">Fluent</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="section">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="7" />
+          <polyline points="8.21,13.89 7,23 12,20 17,23 15.79,13.88" />
+        </svg>
+        <h2>Certifications</h2>
+        <div class="line"></div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon-wrap">
+          <svg
+            style="width:16px;height:16px;fill:none;stroke:#c9a84c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"
+            viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="7" />
+            <polyline points="8.21,13.89 7,23 12,20 17,23 15.79,13.88" />
+          </svg>
+        </div>
+        <p>Google Digital Skills &ndash; The Fundamentals of Digital Marketing (May 2022 &ndash; Present)</p>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon-wrap">
+          <svg
+            style="width:16px;height:16px;fill:none;stroke:#c9a84c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"
+            viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="7" />
+            <polyline points="8.21,13.89 7,23 12,20 17,23 15.79,13.88" />
+          </svg>
+        </div>
+        <p>Google Ads Display Certification (Jan 2022 &ndash; Present)</p>
+      </div>
+    </div>
+
+    <!-- References -->
+    <div class="section">
+      <div class="section-header">
+        <h2>References</h2>
+        <div class="line"></div>
+      </div>
+      <p class="references-text">Available on request</p>
+    </div>
+
+
+
+    <div class="print-btn-wrap" style="padding-bottom:60px;">
+      <button class="print-btn" onclick="window.print()">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 9V2h12v7" />
+          <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        Save as PDF
+      </button>
+    </div>
+
+</body>
+
+</html>
